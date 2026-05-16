@@ -1,0 +1,25 @@
+{
+  "name": "chess-review-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chess.com Game Review & Improvement Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @chess-review/api\" \"npm run dev -w @chess-review/web\"",
+    "build": "npm run build -w @chess-review/shared && npm run build -w @chess-review/api && npm run build -w @chess-review/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "seed:admin": "npm run seed:admin -w @chess-review/api",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
